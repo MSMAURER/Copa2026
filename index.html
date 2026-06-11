@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figurinhas Faltantes - Álbum da Copa do Mundo 2026</title>
+  <!-- Google Fonts: Outfit for a premium, sporty sans-serif look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Controls Panel (Hidden on Print) -->
+  <header class="control-panel no-print">
+    <div class="control-container">
+      <h1 class="control-logo"><i class="fa-solid fa-square-poll-horizontal"></i> Painel do Colecionador</h1>
+      <div class="control-actions">
+        <button id="btn-save" class="btn btn-primary" title="Salvar progresso no navegador">
+          <i class="fa-solid fa-floppy-disk"></i> Salvar
+        </button>
+        <button id="btn-export" class="btn btn-secondary" title="Exportar dados para arquivo JSON">
+          <i class="fa-solid fa-file-export"></i> Exportar
+        </button>
+        <button id="btn-import-trigger" class="btn btn-secondary" title="Importar dados de arquivo JSON">
+          <i class="fa-solid fa-file-import"></i> Importar
+        </button>
+        <input type="file" id="import-file" style="display: none;" accept=".json">
+        <button id="btn-print" class="btn btn-secondary" title="Imprimir checklist ou salvar como PDF">
+          <i class="fa-solid fa-print"></i> Imprimir / PDF
+        </button>
+        <button id="btn-reset" class="btn btn-danger" title="Restaurar valores padrão da foto">
+          <i class="fa-solid fa-rotate-left"></i> Resetar
+        </button>
+        <button id="btn-clear" class="btn btn-danger-outline" title="Limpar todas as figurinhas">
+          <i class="fa-solid fa-trash-can"></i> Limpar Tudo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Board Wrapper -->
+  <main class="board-wrapper">
+    <div class="board-container">
+      
+      <!-- FIFA style Header -->
+      <header class="board-header">
+        
+        <!-- Left Logo: FIFA trophy -->
+        <div class="header-logo-left">
+          <svg viewBox="0 0 100 120" class="trophy-svg">
+            <!-- Golden Trophy Base -->
+            <path d="M35,100 L65,100 L60,110 L40,110 Z" fill="#D4AF37" />
+            <path d="M40,90 L60,90 L63,100 L37,100 Z" fill="#AA7C11" />
+            <!-- Trophy Body -->
+            <path d="M42,50 L58,50 L56,90 L44,90 Z" fill="#D4AF37" />
+            <!-- Globe at the top -->
+            <circle cx="50" cy="35" r="20" fill="#FFD700" />
+            <!-- Globe markings -->
+            <path d="M33,30 Q50,45 67,30" stroke="#AA7C11" stroke-width="2" fill="none" />
+            <path d="M30,35 Q50,20 70,35" stroke="#AA7C11" stroke-width="2" fill="none" />
+            <line x1="50" y1="15" x2="50" y2="55" stroke="#AA7C11" stroke-width="2" />
+            <!-- Dynamic Green Bands around base (FIFA style) -->
+            <path d="M44,70 Q50,75 56,70" stroke="#008751" stroke-width="3" fill="none" />
+            <path d="M43,80 Q50,85 57,80" stroke="#008751" stroke-width="3" fill="none" />
+          </svg>
+          <div class="header-logo-text">
+            <span class="fifa-text">FIFA</span>
+            <span class="wc-text">WORLD CUP</span>
+            <span class="year-text">2026</span>
+          </div>
+        </div>
+
+        <!-- Center Titles and Stars -->
+        <div class="header-center">
+          <h2 class="title-main">FIGURINHAS FALTANTES</h2>
+          <h3 class="title-sub">ÁLBUM DA COPA DO MUNDO 2026</h3>
+          <div class="stars-container">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+        </div>
+
+        <!-- Right Logo: World Cup 26 Brand -->
+        <div class="header-logo-right">
+          <div class="wc26-emblem">
+            <span class="emblem-2">2</span>
+            <span class="emblem-6">6</span>
+            <svg viewBox="0 0 100 120" class="trophy-overlay">
+              <path d="M38,85 L62,85 L58,95 L42,95 Z" fill="#D4AF37" />
+              <path d="M42,50 L58,50 L56,85 L44,85 Z" fill="#D4AF37" />
+              <circle cx="50" cy="35" r="18" fill="#FFD700" />
+            </svg>
+          </div>
+        </div>
+
+      </header>
+
+      <!-- Tables Content Grid -->
+      <div class="tables-grid">
+        
+        <!-- Left Column Table -->
+        <div class="table-column">
+          <div class="table-header-row">
+            <div class="header-cell cell-country">PAÍS</div>
+            <div class="header-cell cell-stickers">FIGURINHAS FALTANTES</div>
+          </div>
+          <div id="left-rows" class="table-body">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+
+        <!-- Right Column Table -->
+        <div class="table-column">
+          <div class="table-header-row">
+            <div class="header-cell cell-country">PAÍS</div>
+            <div class="header-cell cell-stickers">FIGURINHAS FALTANTES</div>
+          </div>
+          <div id="right-rows" class="table-body">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Banner -->
+      <footer class="board-footer">
+        <svg viewBox="0 0 100 120" class="footer-trophy">
+          <path d="M40,90 L60,90 L56,105 L44,105 Z" fill="#D4AF37" />
+          <path d="M44,60 L56,60 L54,90 L46,90 Z" fill="#D4AF37" />
+          <circle cx="50" cy="45" r="15" fill="#FFD700" />
+        </svg>
+        <span class="footer-text">VAMOS COMPLETAR ESSE ÁLBUM! BOAS TROCAS!</span>
+        <div class="footer-ball">
+          <i class="fa-solid fa-soccer-ball"></i>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
